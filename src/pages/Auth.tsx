@@ -2,17 +2,20 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Mail, Sparkles } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export default function Auth() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [linkSent, setLinkSent] = useState(false);
   const { signInWithMagicLink } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const handleSignIn = async (e: React.FormEvent) => {
@@ -24,7 +27,7 @@ export default function Auth() {
       
       if (error) {
         toast({
-          title: "Error",
+          title: t('common.error'),
           description: error.message,
           variant: "destructive"
         });
@@ -37,7 +40,7 @@ export default function Auth() {
       }
     } catch (error) {
       toast({
-        title: "Error",
+        title: t('common.error'),
         description: "Terjadi kesalahan. Silakan coba lagi.",
         variant: "destructive"
       });
@@ -49,15 +52,18 @@ export default function Auth() {
   if (linkSent) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-50 px-4">
+        <div className="absolute top-4 right-4">
+          <LanguageSwitcher />
+        </div>
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <div className="mx-auto w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
               <Mail className="w-6 h-6 text-green-600" />
             </div>
-            <CardTitle>Cek Email Anda</CardTitle>
+            <CardTitle>{t('auth.checkEmail')}</CardTitle>
             <CardDescription>
-              Kami telah mengirim magic link ke <strong>{email}</strong>. 
-              Klik link tersebut untuk masuk ke dashboard Anda.
+              {t('auth.checkEmailDesc')} <strong>{email}</strong>. 
+              {t('auth.checkEmailDesc2')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -66,7 +72,7 @@ export default function Auth() {
               className="w-full"
               onClick={() => setLinkSent(false)}
             >
-              Kembali ke Login
+              {t('auth.backToLogin')}
             </Button>
           </CardContent>
         </Card>
@@ -76,14 +82,17 @@ export default function Auth() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-50 px-4">
+      <div className="absolute top-4 right-4">
+        <LanguageSwitcher />
+      </div>
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="mx-auto w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
             <Sparkles className="w-6 h-6 text-blue-600" />
           </div>
-          <CardTitle className="text-2xl">Masuk ke Summarize It</CardTitle>
+          <CardTitle className="text-2xl">{t('auth.title')}</CardTitle>
           <CardDescription>
-            Masukkan email Anda untuk mendapatkan magic link
+            {t('auth.subtitle')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -91,7 +100,7 @@ export default function Auth() {
             <div className="space-y-2">
               <Input
                 type="email"
-                placeholder="nama@email.com"
+                placeholder={t('auth.emailPlaceholder')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -99,7 +108,7 @@ export default function Auth() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Mengirim..." : "Kirim Magic Link"}
+              {loading ? t('auth.sending') : t('auth.sendButton')}
             </Button>
           </form>
           
@@ -109,7 +118,7 @@ export default function Auth() {
               onClick={() => navigate('/')}
               className="text-sm text-gray-600"
             >
-              ← Kembali ke Beranda
+              {t('auth.backHome')}
             </Button>
           </div>
         </CardContent>

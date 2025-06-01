@@ -1,14 +1,15 @@
-
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { LogOut, User, Crown, Calendar, Activity, FileText, Video, Download, MessageSquare, Zap, Star, CheckCircle, XCircle } from 'lucide-react';
+import { LogOut, User, Crown, Calendar, CheckCircle, XCircle, Star, Zap } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 interface Profile {
   id: string;
@@ -31,6 +32,7 @@ interface Subscription {
 
 export default function Dashboard() {
   const { user, loading, signOut } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [subscription, setSubscription] = useState<Subscription | null>(null);
@@ -122,7 +124,7 @@ export default function Dashboard() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p>Memuat dashboard...</p>
+          <p>{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -135,7 +137,7 @@ export default function Dashboard() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-4">
-              <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+              <h1 className="text-2xl font-bold text-gray-900">{t('dashboard.title')}</h1>
               {isPremium && (
                 <Badge className="bg-gradient-to-r from-purple-600 to-blue-600 text-white">
                   <Crown className="w-3 h-3 mr-1" />
@@ -143,10 +145,13 @@ export default function Dashboard() {
                 </Badge>
               )}
             </div>
-            <Button variant="outline" onClick={signOut} className="flex items-center space-x-2">
-              <LogOut className="w-4 h-4" />
-              <span>Logout</span>
-            </Button>
+            <div className="flex items-center space-x-4">
+              <LanguageSwitcher />
+              <Button variant="outline" onClick={signOut} className="flex items-center space-x-2">
+                <LogOut className="w-4 h-4" />
+                <span>{t('dashboard.logout')}</span>
+              </Button>
+            </div>
           </div>
         </div>
       </header>
@@ -161,10 +166,10 @@ export default function Dashboard() {
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <User className="w-5 h-5" />
-                  <span>Profil Pengguna</span>
+                  <span>{t('dashboard.profile.title')}</span>
                 </CardTitle>
                 <CardDescription>
-                  Informasi akun dan profil Anda
+                  {t('dashboard.profile.subtitle')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -177,7 +182,7 @@ export default function Dashboard() {
                   </Avatar>
                   <div>
                     <h3 className="text-xl font-semibold">
-                      {profile?.full_name || 'Pengguna Baru'}
+                      {profile?.full_name || t('dashboard.profile.newUser')}
                     </h3>
                     <p className="text-gray-600">{profile?.email}</p>
                   </div>
@@ -185,11 +190,11 @@ export default function Dashboard() {
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-500">Email</label>
+                    <label className="text-sm font-medium text-gray-500">{t('dashboard.profile.email')}</label>
                     <p className="text-gray-900">{profile?.email}</p>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-500">Bergabung</label>
+                    <label className="text-sm font-medium text-gray-500">{t('dashboard.profile.joined')}</label>
                     <p className="text-gray-900">{formatDate(profile?.created_at || '')}</p>
                   </div>
                 </div>
@@ -203,17 +208,17 @@ export default function Dashboard() {
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <Crown className="w-5 h-5" />
-                  <span>Status Langganan</span>
+                  <span>{t('dashboard.subscription.title')}</span>
                 </CardTitle>
                 <CardDescription>
-                  {isPremium ? 'Nikmati fitur premium tanpa batas' : 'Upgrade untuk membuka semua fitur'}
+                  {isPremium ? t('dashboard.subscription.premiumDesc') : t('dashboard.subscription.upgradeDesc')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {subscription && isPremium ? (
                   <>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium">Status</span>
+                      <span className="text-sm font-medium">{t('dashboard.subscription.status')}</span>
                       <Badge variant={getStatusBadge(subscription.status).variant}>
                         {getStatusBadge(subscription.status).label}
                       </Badge>
@@ -223,7 +228,7 @@ export default function Dashboard() {
                       <div className="space-y-2">
                         <div className="flex items-center space-x-2">
                           <Calendar className="w-4 h-4 text-gray-500" />
-                          <span className="text-sm font-medium">Berakhir</span>
+                          <span className="text-sm font-medium">{t('dashboard.subscription.expires')}</span>
                         </div>
                         <p className="text-sm text-gray-600 ml-6">
                           {formatDate(subscription.current_period_end)}
@@ -232,24 +237,24 @@ export default function Dashboard() {
                     )}
                     
                     <Button variant="outline" className="w-full">
-                      Kelola Langganan
+                      {t('dashboard.subscription.manage')}
                     </Button>
                   </>
                 ) : (
                   <div className="text-center py-6">
                     <Crown className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                    <p className="text-gray-500 mb-2">Paket Gratis</p>
-                    <p className="text-sm text-gray-400 mb-4">3 ringkasan video per hari</p>
+                    <p className="text-gray-500 mb-2">{t('dashboard.subscription.free')}</p>
+                    <p className="text-sm text-gray-400 mb-4">{t('dashboard.subscription.dailyLimit')}</p>
                     <div className="space-y-2 mb-4">
-                      <p className="text-xs text-gray-500">Upgrade ke Premium:</p>
+                      <p className="text-xs text-gray-500">{t('dashboard.subscription.upgradeText')}</p>
                       <div className="text-center">
-                        <span className="text-lg font-bold text-blue-600">Rp 39.000</span>
-                        <span className="text-sm text-gray-500">/bulan</span>
+                        <span className="text-lg font-bold text-blue-600">{t('dashboard.subscription.monthlyPrice')}</span>
+                        <span className="text-sm text-gray-500">{t('dashboard.subscription.per')}</span>
                       </div>
-                      <p className="text-xs text-green-600">Hemat 25% dengan paket tahunan</p>
+                      <p className="text-xs text-green-600">{t('dashboard.subscription.yearlyDiscount')}</p>
                     </div>
                     <Button className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700">
-                      Upgrade ke Premium
+                      {t('dashboard.subscription.upgradeButton')}
                     </Button>
                   </div>
                 )}
@@ -262,9 +267,9 @@ export default function Dashboard() {
         <div className="mt-8">
           <Card>
             <CardHeader>
-              <CardTitle>Penggunaan Hari Ini</CardTitle>
+              <CardTitle>{t('dashboard.usage.title')}</CardTitle>
               <CardDescription>
-                {isPremium ? 'Nikmati akses tanpa batas' : 'Batas harian: 3 ringkasan video'}
+                {isPremium ? t('dashboard.usage.unlimitedAccess') : t('dashboard.usage.dailyLimit')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -273,10 +278,10 @@ export default function Dashboard() {
                   <div className="text-2xl font-bold text-blue-600">
                     {isPremium ? '∞' : `${dailyUsage.videoSummaries}`}
                   </div>
-                  <div className="text-sm text-gray-500">Ringkasan Video</div>
+                  <div className="text-sm text-gray-500">{t('dashboard.usage.videoSummaries')}</div>
                   {!isPremium && (
                     <div className="text-xs text-gray-400 mt-1">
-                      Sisa: {dailyUsage.remainingFree}
+                      {t('dashboard.usage.remaining')}: {dailyUsage.remainingFree}
                     </div>
                   )}
                 </div>
@@ -284,18 +289,18 @@ export default function Dashboard() {
                   <div className="text-2xl font-bold text-green-600">
                     {isPremium ? '∞' : '0'}
                   </div>
-                  <div className="text-sm text-gray-500">Ringkasan Teks/PDF</div>
+                  <div className="text-sm text-gray-500">{t('dashboard.usage.textSummaries')}</div>
                   {!isPremium && (
-                    <Badge variant="secondary" className="text-xs mt-1">Premium</Badge>
+                    <Badge variant="secondary" className="text-xs mt-1">{t('dashboard.usage.premium')}</Badge>
                   )}
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-purple-600">
                     {isPremium ? '∞' : '0'}
                   </div>
-                  <div className="text-sm text-gray-500">AI Chat</div>
+                  <div className="text-sm text-gray-500">{t('dashboard.usage.aiChat')}</div>
                   {!isPremium && (
-                    <Badge variant="secondary" className="text-xs mt-1">Premium</Badge>
+                    <Badge variant="secondary" className="text-xs mt-1">{t('dashboard.usage.premium')}</Badge>
                   )}
                 </div>
               </div>
@@ -307,9 +312,9 @@ export default function Dashboard() {
         <div className="mt-8">
           <Card>
             <CardHeader>
-              <CardTitle>Fitur & Batasan</CardTitle>
+              <CardTitle>{t('dashboard.features.title')}</CardTitle>
               <CardDescription>
-                Bandingkan fitur paket Gratis dan Premium
+                {t('dashboard.features.subtitle')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -319,7 +324,7 @@ export default function Dashboard() {
                 <div className="space-y-4">
                   <h3 className="font-semibold text-gray-900 flex items-center">
                     <Zap className="w-4 h-4 mr-2" />
-                    Paket Gratis
+                    {t('dashboard.features.freePlan')}
                   </h3>
                   <div className="space-y-3">
                     <div className="flex items-center space-x-3">
@@ -349,7 +354,7 @@ export default function Dashboard() {
                 <div className="space-y-4 p-4 bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg border border-purple-200">
                   <h3 className="font-semibold text-gray-900 flex items-center">
                     <Crown className="w-4 h-4 mr-2 text-purple-600" />
-                    Paket Premium
+                    {t('dashboard.features.premiumPlan')}
                   </h3>
                   <div className="space-y-3">
                     <div className="flex items-center space-x-3">
@@ -387,7 +392,7 @@ export default function Dashboard() {
                   </div>
                   {!isPremium && (
                     <Button className="w-full mt-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700">
-                      Upgrade Sekarang - Rp 39.000/bulan
+                      {t('dashboard.features.upgradeNow')}
                     </Button>
                   )}
                 </div>
