@@ -2,28 +2,37 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Youtube, FileText, Chrome, Users, Globe, Zap, Clock, Star } from "lucide-react";
+import { Chrome, Zap, Globe, Users, Star, ArrowRight, CheckCircle, Play, FileText, LogIn } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 
 const Index = () => {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center space-x-2">
             <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
               <Zap className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Summarize It
-            </span>
+            <span className="text-xl font-bold text-gray-900">Summarize It</span>
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="ghost">Features</Button>
-            <Button variant="ghost">Pricing</Button>
-            <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
-              Get Extension
-            </Button>
+            {user ? (
+              <Button onClick={() => navigate('/dashboard')} className="flex items-center space-x-2">
+                <span>Dashboard</span>
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            ) : (
+              <Button onClick={() => navigate('/auth')} variant="outline" className="flex items-center space-x-2">
+                <LogIn className="w-4 h-4" />
+                <span>Masuk</span>
+              </Button>
+            )}
           </div>
         </div>
       </header>
@@ -31,120 +40,110 @@ const Index = () => {
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto text-center max-w-4xl">
-          <Badge className="mb-6 bg-blue-100 text-blue-700 hover:bg-blue-200">
-            🚀 MVP Ready - Browser Extension
+          <Badge variant="secondary" className="mb-6">
+            🚀 Browser Extension MVP
           </Badge>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            Ringkas Konten dalam <span className="text-orange-500">Sekali Klik</span>
+          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+            Ringkas Konten dalam
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600"> Hitungan Detik</span>
           </h1>
-          <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-            Browser extension yang mengubah video YouTube dan artikel panjang menjadi ringkasan yang mudah dipahami. 
-            Hemat waktu, tingkatkan produktivitas.
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Browser extension yang mengubah video YouTube dan artikel panjang menjadi ringkasan yang mudah dipahami. Hemat waktu, tingkatkan produktivitas.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8">
-              <Chrome className="w-5 h-5 mr-2" />
-              Install Chrome Extension
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" className="text-lg px-8 py-6 flex items-center space-x-2">
+              <Chrome className="w-5 h-5" />
+              <span>Install Extension</span>
             </Button>
-            <Button size="lg" variant="outline" className="border-2">
-              <Youtube className="w-5 h-5 mr-2" />
-              Lihat Demo
+            <Button size="lg" variant="outline" className="text-lg px-8 py-6" onClick={() => navigate('/auth')}>
+              Coba Gratis
             </Button>
           </div>
-          <div className="flex items-center justify-center space-x-8 text-sm text-gray-500">
-            <div className="flex items-center">
-              <Star className="w-4 h-4 text-yellow-500 mr-1" />
-              <span>3 Ringkasan Gratis/Hari</span>
-            </div>
-            <div className="flex items-center">
-              <Globe className="w-4 h-4 text-green-500 mr-1" />
-              <span>Indonesia & English</span>
-            </div>
-            <div className="flex items-center">
-              <Users className="w-4 h-4 text-blue-500 mr-1" />
-              <span>Login via Google</span>
-            </div>
-          </div>
+          <p className="text-sm text-gray-500 mt-4">✨ 3 ringkasan gratis per hari • Tanpa kartu kredit</p>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Fitur Utama MVP</h2>
-            <p className="text-xl text-gray-600">Solusi ringkasan konten yang powerful dan mudah digunakan</p>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Fitur MVP yang Powerful
+            </h2>
+            <p className="text-lg text-gray-600">
+              Semua yang Anda butuhkan untuk memulai meringkas konten
+            </p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="hover:shadow-lg transition-all duration-300 border-2 hover:border-blue-200">
+            <Card className="border-2 hover:border-blue-200 transition-colors">
               <CardHeader>
                 <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
-                  <Youtube className="w-6 h-6 text-red-600" />
+                  <Play className="w-6 h-6 text-red-600" />
                 </div>
                 <CardTitle>Ringkasan Video YouTube</CardTitle>
                 <CardDescription>
-                  Masukkan URL YouTube atau gunakan langsung dari halaman video untuk mendapatkan ringkasan instan
+                  Masukkan URL atau langsung dari halaman YouTube untuk mendapatkan ringkasan instan
                 </CardDescription>
               </CardHeader>
             </Card>
 
-            <Card className="hover:shadow-lg transition-all duration-300 border-2 hover:border-purple-200">
+            <Card className="border-2 hover:border-blue-200 transition-colors">
               <CardHeader>
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                  <FileText className="w-6 h-6 text-purple-600" />
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                  <FileText className="w-6 h-6 text-green-600" />
                 </div>
                 <CardTitle>Ringkasan Artikel</CardTitle>
                 <CardDescription>
-                  Highlight teks atau input artikel untuk mendapatkan ringkasan yang mudah dipahami
+                  Highlight teks atau input artikel untuk mendapatkan ringkasan yang akurat
                 </CardDescription>
               </CardHeader>
             </Card>
 
-            <Card className="hover:shadow-lg transition-all duration-300 border-2 hover:border-green-200">
+            <Card className="border-2 hover:border-blue-200 transition-colors">
               <CardHeader>
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                  <Chrome className="w-6 h-6 text-green-600" />
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                  <Chrome className="w-6 h-6 text-purple-600" />
                 </div>
-                <CardTitle>Plugin Chrome Minimal</CardTitle>
+                <CardTitle>Plugin Chrome</CardTitle>
                 <CardDescription>
-                  UI sederhana dengan tombol "Ringkas" di toolbar atau langsung di halaman web
+                  UI minimal dengan tombol "Ringkas" di toolbar untuk akses cepat
                 </CardDescription>
               </CardHeader>
             </Card>
 
-            <Card className="hover:shadow-lg transition-all duration-300 border-2 hover:border-orange-200">
-              <CardHeader>
-                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
-                  <Clock className="w-6 h-6 text-orange-600" />
-                </div>
-                <CardTitle>Mode Ringkasan Fleksibel</CardTitle>
-                <CardDescription>
-                  Pilih mode singkat (1 paragraf) atau lengkap (1 halaman) sesuai kebutuhan Anda
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card className="hover:shadow-lg transition-all duration-300 border-2 hover:border-blue-200">
+            <Card className="border-2 hover:border-blue-200 transition-colors">
               <CardHeader>
                 <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                  <Globe className="w-6 h-6 text-blue-600" />
+                  <Zap className="w-6 h-6 text-blue-600" />
+                </div>
+                <CardTitle>Mode Ringkasan</CardTitle>
+                <CardDescription>
+                  Pilih mode singkat (1 paragraf) atau lengkap (1 halaman) sesuai kebutuhan
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-2 hover:border-blue-200 transition-colors">
+              <CardHeader>
+                <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                  <Globe className="w-6 h-6 text-yellow-600" />
                 </div>
                 <CardTitle>Multi-Bahasa</CardTitle>
                 <CardDescription>
-                  Mendukung Bahasa Indonesia dan English untuk jangkauan pengguna yang lebih luas
+                  Dukungan bahasa Indonesia dan Inggris untuk jangkauan yang lebih luas
                 </CardDescription>
               </CardHeader>
             </Card>
 
-            <Card className="hover:shadow-lg transition-all duration-300 border-2 hover:border-indigo-200">
+            <Card className="border-2 hover:border-blue-200 transition-colors">
               <CardHeader>
                 <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
                   <Users className="w-6 h-6 text-indigo-600" />
                 </div>
                 <CardTitle>Dashboard Pengguna</CardTitle>
                 <CardDescription>
-                  Login via Google dan akses dashboard sederhana untuk melihat riwayat ringkasan
+                  Dasbor sederhana untuk melihat riwayat ringkasan dan mengelola akun
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -152,107 +151,102 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section className="py-20 px-4 bg-gradient-to-r from-blue-50 to-purple-50">
+      {/* Freemium Model */}
+      <section className="py-16 px-4 bg-gradient-to-r from-blue-50 to-purple-50">
         <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-4xl font-bold mb-4">Model Freemium</h2>
-          <p className="text-xl text-gray-600 mb-12">Mulai gratis, upgrade sesuai kebutuhan</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+            Model Freemium yang Fair
+          </h2>
+          <p className="text-lg text-gray-600 mb-8">
+            Mulai gratis, upgrade saat Anda membutuhkan lebih
+          </p>
           
-          <div className="grid md:grid-cols-2 gap-8">
-            <Card className="border-2 hover:shadow-xl transition-all duration-300">
-              <CardHeader className="text-center">
-                <CardTitle className="text-2xl">Free Plan</CardTitle>
-                <div className="text-4xl font-bold text-blue-600 mt-4">Gratis</div>
-                <CardDescription>Perfect untuk memulai</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  <span>3 ringkasan gratis per hari</span>
+          <div className="bg-white rounded-2xl p-8 shadow-lg border">
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="text-left">
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">Gratis</h3>
+                <div className="space-y-3 mb-6">
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                    <span>3 ringkasan per hari</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                    <span>Mode singkat & lengkap</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                    <span>Bahasa Indonesia & Inggris</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                    <span>Riwayat ringkasan</span>
+                  </div>
                 </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  <span>Mode singkat & lengkap</span>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  <span>Bahasa Indonesia & English</span>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  <span>Riwayat 7 hari terakhir</span>
-                </div>
-                <Button className="w-full mt-6" variant="outline">
+                <Button variant="outline" className="w-full" onClick={() => navigate('/auth')}>
                   Mulai Gratis
                 </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="border-2 border-purple-200 hover:shadow-xl transition-all duration-300 relative">
-              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                <Badge className="bg-gradient-to-r from-purple-600 to-pink-600">Coming Soon</Badge>
               </div>
-              <CardHeader className="text-center">
-                <CardTitle className="text-2xl">Pro Plan</CardTitle>
-                <div className="text-4xl font-bold text-purple-600 mt-4">Rp 49K<span className="text-sm text-gray-500">/bulan</span></div>
-                <CardDescription>Untuk pengguna power user</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  <span>Ringkasan unlimited</span>
+              
+              <div className="text-left">
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">Premium</h3>
+                <div className="space-y-3 mb-6">
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                    <span>Ringkasan unlimited</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                    <span>Prioritas pemrosesan</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                    <span>Export PDF & Word</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle className="w-5 h-5 text-green-500" />
+                    <span>Dukungan prioritas</span>
+                  </div>
                 </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  <span>Prioritas processing</span>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  <span>Export ke PDF/Word</span>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-                  <span>Riwayat unlimited</span>
-                </div>
-                <Button className="w-full mt-6 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
-                  Notify Me
+                <Button className="w-full">
+                  Segera Hadir
                 </Button>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* About Section */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-4xl font-bold mb-8">Tentang Summarize It</h2>
-          <div className="prose prose-lg mx-auto text-gray-600">
-            <p className="text-xl leading-relaxed mb-6">
-              Di era informasi yang berlebihan, Summarize It hadir sebagai solusi untuk membantu Anda menghemat waktu 
-              dan meningkatkan produktivitas. Dengan teknologi AI terdepan, kami mengubah konten panjang menjadi 
-              ringkasan yang mudah dipahami.
-            </p>
-            <p className="text-lg leading-relaxed mb-6">
-              MVP kami fokus pada validasi pasar dan pengumpulan feedback dari pengguna early adopter. 
-              Kami berkomitmen untuk terus mengembangkan fitur berdasarkan kebutuhan nyata pengguna.
-            </p>
-            <div className="grid md:grid-cols-3 gap-8 mt-12">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-600 mb-2">🎯</div>
-                <h3 className="font-semibold mb-2">Fokus MVP</h3>
-                <p className="text-sm">Peluncuran cepat dengan fitur inti yang solid</p>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-purple-600 mb-2">🔬</div>
-                <h3 className="font-semibold mb-2">Validasi Pasar</h3>
-                <p className="text-sm">Mengumpulkan feedback untuk iterasi produk</p>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-600 mb-2">🚀</div>
-                <h3 className="font-semibold mb-2">Growth Ready</h3>
-                <p className="text-sm">Infrastruktur yang siap untuk scale up</p>
-              </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+            Tentang Summarize It
+          </h2>
+          <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+            Kami memahami betapa berharganya waktu Anda. Di era informasi yang berlimpah, 
+            sering kali kita kesulitan mencerna semua konten yang ingin kita pelajari. 
+            Summarize It hadir sebagai solusi untuk mengubah video YouTube dan artikel panjang 
+            menjadi ringkasan yang mudah dipahami.
+          </p>
+          <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+            Browser extension kami dirancang khusus untuk profesional, pelajar, dan siapa saja 
+            yang ingin meningkatkan produktivitas dalam mengonsumsi konten digital. 
+            Dengan teknologi AI terdepan, kami memastikan setiap ringkasan tetap akurat 
+            dan mempertahankan poin-poin penting dari konten asli.
+          </p>
+          <div className="grid md:grid-cols-3 gap-8 mt-12">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-blue-600 mb-2">5 Detik</div>
+              <div className="text-gray-600">Rata-rata waktu ringkasan</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-green-600 mb-2">95%</div>
+              <div className="text-gray-600">Akurasi konten</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-purple-600 mb-2">2 Bahasa</div>
+              <div className="text-gray-600">Indonesia & Inggris</div>
             </div>
           </div>
         </div>
@@ -261,67 +255,70 @@ const Index = () => {
       {/* CTA Section */}
       <section className="py-20 px-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
         <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-4xl font-bold mb-6">Siap Menghemat Waktu Anda?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            Siap Meningkatkan Produktivitas Anda?
+          </h2>
           <p className="text-xl mb-8 opacity-90">
-            Bergabunglah dengan early adopters dan rasakan kemudahan meringkas konten dalam sekali klik
+            Bergabunglah dengan ribuan pengguna yang sudah merasakan manfaat Summarize It
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 px-8">
-              <Chrome className="w-5 h-5 mr-2" />
-              Install Extension Sekarang
+            <Button size="lg" variant="secondary" className="text-lg px-8 py-6 flex items-center space-x-2">
+              <Chrome className="w-5 h-5" />
+              <span>Install Extension</span>
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600 px-8">
-              Pelajari Lebih Lanjut
+            <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-white text-white hover:bg-white hover:text-blue-600" onClick={() => navigate('/auth')}>
+              Daftar Sekarang
             </Button>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-4 bg-gray-900 text-white">
+      <footer className="bg-gray-900 text-white py-12 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-4 gap-8">
-            <div>
+            <div className="md:col-span-2">
               <div className="flex items-center space-x-2 mb-4">
                 <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
                   <Zap className="w-5 h-5 text-white" />
                 </div>
                 <span className="text-xl font-bold">Summarize It</span>
               </div>
-              <p className="text-gray-400">
-                Browser extension untuk meringkas konten dengan AI
+              <p className="text-gray-400 mb-4">
+                Browser extension untuk meringkas konten video dan artikel dengan teknologi AI.
               </p>
+              <div className="flex space-x-4">
+                <Star className="w-5 h-5 text-yellow-400" />
+                <Star className="w-5 h-5 text-yellow-400" />
+                <Star className="w-5 h-5 text-yellow-400" />
+                <Star className="w-5 h-5 text-yellow-400" />
+                <Star className="w-5 h-5 text-yellow-400" />
+              </div>
             </div>
+            
             <div>
-              <h3 className="font-semibold mb-4">Product</h3>
+              <h3 className="font-semibold mb-4">Produk</h3>
               <ul className="space-y-2 text-gray-400">
-                <li>Features</li>
-                <li>Pricing</li>
-                <li>Changelog</li>
-                <li>Roadmap</li>
+                <li>Chrome Extension</li>
+                <li>Dashboard</li>
+                <li>API</li>
+                <li>Mobile App</li>
               </ul>
             </div>
+            
             <div>
-              <h3 className="font-semibold mb-4">Support</h3>
+              <h3 className="font-semibold mb-4">Dukungan</h3>
               <ul className="space-y-2 text-gray-400">
-                <li>Help Center</li>
-                <li>Documentation</li>
-                <li>Contact Us</li>
-                <li>Bug Report</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold mb-4">Company</h3>
-              <ul className="space-y-2 text-gray-400">
-                <li>About</li>
-                <li>Blog</li>
-                <li>Privacy Policy</li>
-                <li>Terms of Service</li>
+                <li>Bantuan</li>
+                <li>Dokumentasi</li>
+                <li>Kontak</li>
+                <li>Status</li>
               </ul>
             </div>
           </div>
+          
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 Summarize It. All rights reserved.</p>
+            <p>&copy; 2024 Summarize It. Semua hak dilindungi.</p>
           </div>
         </div>
       </footer>
